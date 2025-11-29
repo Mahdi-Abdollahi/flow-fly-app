@@ -27,7 +27,5 @@ export async function getFlows(request: ListFlowsRequest) {
 
   const response = await get<ListFlowsResponse>(endpoint, {});
 
-  console.log("response", response);
-
   return ListFlowsResponseSchema.parse(response);
 }

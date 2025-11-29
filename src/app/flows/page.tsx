@@ -1,5 +1,6 @@
 "use client";
 
+import AgentsList from "@/components/agents/agents-list";
 import { getFlows } from "@/lib/api/flows/get-flows";
 import { useQuery } from "@tanstack/react-query";
 
@@ -25,14 +26,13 @@ export default function AgentsPage() {
     return <div>Error: {error.message}</div>;
   }
 
+  if (!flows) {
+    return <div>No flows found</div>;
+  }
+
   return (
     <div className="container py-8">
-      <h1 className="text-3xl font-bold mb-6">Agents</h1>
-      {flows?.data.map((flow) => (
-        <div key={flow.id}>
-          <h2>{flow.version.displayName}</h2>
-        </div>
-      ))}
+      <AgentsList agentsData={flows} />
     </div>
   );
 }
