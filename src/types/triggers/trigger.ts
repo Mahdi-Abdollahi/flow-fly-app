@@ -2,7 +2,7 @@ import z from "zod";
 import { MemorySchema } from "../flows/memory";
 import { SampleDataSettingsObjectSchema } from "../flows/sample-data";
 import { VersionTypeSchema } from "../common";
-import { agentType, PackageType } from "../agents/agent";
+import { agentType, PackageType } from "../piece-agents/agent";
 
 export const AUTHENTICATION_PROPERTY_NAME = "auth";
 export const CONNECTION_NAME_PROPERTY_NAME = "connectionName";

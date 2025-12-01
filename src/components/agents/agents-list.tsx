@@ -14,13 +14,13 @@ import {
 import { AgentCard } from "@/components/agents/agent-card";
 import { AgentFilters } from "@/components/agents/agent-filters";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { ListFlowsResponse } from "@/types/flows/dto/list-flows";
-import { FlowStatus } from "@/types/flows/flow";
+import { ListAgentsResponse } from "@/types/agents/dto/get-agents-list";
+import { AgentProviderStatus } from "@/types/agents/agent";
 
 const availableAgents = ["OpenAI GPT-4", "Claude", "Anthropic", "Gemini"];
 
 interface AgentsListProps {
-  agentsData: ListFlowsResponse;
+  agentsData: ListAgentsResponse;
 }
 
 export default function AgentsList({ agentsData }: AgentsListProps) {
@@ -33,14 +33,16 @@ export default function AgentsList({ agentsData }: AgentsListProps) {
   const [pageSize, setPageSize] = useState("10");
 
   const filteredAgents = agentsData.data.filter((agent) => {
-    const matchesSearch = agent.version.displayName
+    const matchesSearch = agent.flow.version.displayName
       .toLowerCase()
       .includes(search.toLowerCase());
 
     const matchesStatus =
       statusFilter === "all" ||
-      (statusFilter === "enabled" && agent.status === FlowStatus.ENABLED) ||
-      (statusFilter === "disabled" && agent.status === FlowStatus.DISABLED);
+      (statusFilter === "enabled" &&
+        agent.status === AgentProviderStatus.ENABLED) ||
+      (statusFilter === "disabled" &&
+        agent.status === AgentProviderStatus.DISABLED);
 
     return matchesSearch && matchesStatus;
   });
@@ -54,6 +56,7 @@ export default function AgentsList({ agentsData }: AgentsListProps) {
     startIndex + Number.parseInt(pageSize)
   );
 
+  console.log("agents", agentsData);
   return (
     <div className="flex h-screen flex-col">
       {/* Header */}
@@ -117,14 +120,17 @@ export default function AgentsList({ agentsData }: AgentsListProps) {
                 key={agent.id}
                 agent={{
                   id: agent.id,
-                  name: agent.version.displayName,
-                  description: agent.version.trigger.displayName,
-                  enabled: agent.status === FlowStatus.ENABLED,
+                  name: agent.flow.version.displayName,
+                  description: agent.flow.version.trigger.displayName,
+                  enabled: agent.status === AgentProviderStatus.ENABLED,
                   usedAgents: [],
                   lastRun: "",
                   runs: 0,
                   status:
-                    agent.status === FlowStatus.ENABLED ? "active" : "disabled",
+                    agent.status === AgentProviderStatus.ENABLED
+                      ? "active"
+                      : "disabled",
+                  flowId: agent.flow.id,
                 }}
               />
             ))

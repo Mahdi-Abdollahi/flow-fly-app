@@ -21,6 +21,9 @@ export const BaseModelSchema = z.object({
 
 export type BaseModel = z.infer<typeof BaseModelSchema>;
 
+export const isNil = (value: unknown): value is null | undefined =>
+  value === null || value === undefined;
+
 export const Nullable = <T extends z.ZodTypeAny>(schema: T) => schema.nullish();
 
 export const PaginatedResult = <T extends z.ZodTypeAny>(T: T) =>

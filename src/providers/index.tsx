@@ -3,6 +3,7 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import { getQueryClient } from "./getQueryClient";
 import { SidebarProvider } from "@/components/ui/sidebar";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   const queryClient = getQueryClient();
@@ -16,7 +17,10 @@ export default function Providers({ children }: { children: React.ReactNode }) {
         } as React.CSSProperties
       }
     >
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+      <QueryClientProvider client={queryClient}>
+        <ReactQueryDevtools initialIsOpen={false} />
+        {children}
+      </QueryClientProvider>
     </SidebarProvider>
   );
 }
